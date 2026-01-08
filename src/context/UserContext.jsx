@@ -8,22 +8,22 @@ function UserContext({ children }) {
   const [prompt, setPrompt] = useState("Listening...");
   const [response, setResponse] = useState(false);
 
-  // Text-to-speech function
+
   function speak(text) {
-    window.speechSynthesis.cancel(); // Cancel any ongoing speech
+    window.speechSynthesis.cancel(); 
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.volume = 1;
     utterance.rate = 1;
     utterance.pitch = 1;
-    utterance.lang = "hi-GB"; // Hindi - UK accent (you can change it)
+    utterance.lang = "hi-GB"; 
     window.speechSynthesis.speak(utterance);
   }
 
-  // AI Response function
+
   async function aiResponse(promptText) {
     let text = await run(promptText);
 
-    // Basic cleanup and personalization
+
     let newText = text
       .replace(/google/gi, "Prashant Singh")
       .replace(/\*\*/g, '')
@@ -38,7 +38,7 @@ function UserContext({ children }) {
     }, 5000);
   }
 
-  // App mapping for voice commands
+
   const appLinks = {
     youtube: "https://www.youtube.com/",
     whatsapp: "https://web.whatsapp.com/",
@@ -49,7 +49,7 @@ function UserContext({ children }) {
     twitter: "https://www.twitter.com/",
   };
 
-  // Process voice command
+
   function takeCommand(command) {
     for (let app in appLinks) {
       if (command.includes("open") && command.includes(app)) {
@@ -64,11 +64,11 @@ function UserContext({ children }) {
       }
     }
 
-    // Fallback to AI response
+
     aiResponse(command);
   }
 
-  // Initialize speech recognition
+ 
   const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
   const recognition = new SpeechRecognition();
@@ -80,7 +80,7 @@ function UserContext({ children }) {
     takeCommand(transcript.toLowerCase());
   };
 
-  // Context value
+
   const value = {
     recognition,
     speak,
